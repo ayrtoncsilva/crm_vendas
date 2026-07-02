@@ -1,4 +1,7 @@
-const BASE = '/api';
+// Em dev, o Vite faz proxy de /api para o backend local (vite.config.js).
+// Em produção (Vercel), o frontend e o backend são projetos separados —
+// defina VITE_API_URL com a URL pública do backend (ex: https://compras-api.vercel.app/api).
+const BASE = import.meta.env.VITE_API_URL || '/api';
 
 function getToken() {
   return localStorage.getItem('token');
